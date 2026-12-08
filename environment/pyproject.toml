@@ -1,0 +1,9 @@
+[project]
+name = "vicreg-small-repro"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.12.0",
+  "numpy==2.2.6",
+  "pytest==8.4.2",
+]

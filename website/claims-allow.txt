@@ -1,0 +1,5 @@
+# Structural numbers: dataset name, arXiv identifier and version, license version
+10
+2105.04906
+3
+4.0

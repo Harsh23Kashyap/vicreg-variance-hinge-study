@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["vicreg-hinge-prefs"],
+  "colorSchemes": ["dark"],
+  "steps": [
+    {"name": "choose seed 3", "actions": [{"click": "[data-seed='3']"}], "expect": [{"text": ["#evidence", "-0.85 points"]}]},
+    {"name": "compare with seed 0", "actions": [{"select": ["#compare", "0"]}], "expect": [{"text": ["#compare-out", "opposite signs"]}]},
+    {"name": "open limits", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details:nth-of-type(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#reduced-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

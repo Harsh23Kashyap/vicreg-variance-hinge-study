@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>VICReg variance term: std hinge or variance hinge</title>
+  <meta name="description" content="A small sealed test of whether VICReg's std hinge can be swapped for a variance hinge, with a seed bench and exportable readings.">
+  <script type="module" crossorigin src="/vicreg-variance-hinge-study/assets/main-OnHP3SwK.js"></script>
+  <link rel="stylesheet" crossorigin href="/vicreg-variance-hinge-study/assets/main-CUsfI9G1.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent small-scale study of VICReg (Bardes, Ponce and LeCun)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The file may be missing or damaged. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <h1 id="q">Does VICReg need the square root in its variance term?</h1>
+          <p class="question">VICReg keeps every embedding dimension spread out with a hinge on its standard deviation, and the paper calls that std form crucial. We asked whether a hinge on the variance itself, with no square root, trains as well.</p>
+          <dl class="pair-list readings">
+            <div>
+              <dt>The paper (ResNet-50, ImageNet, Table 7)</dt>
+              <dd>Invariance alone collapses. Adding the variance term lets training work, and the covariance term on top gives the best probe accuracy.</dd>
+            </div>
+            <div>
+              <dt>Our setting (4-layer CNN, 5,000 CIFAR-10 images, 5 epochs)</dt>
+              <dd>The two forms tied. Variance hinge minus std hinge: <strong class="figure accent">+0.21 points</strong> over 5 paired seeds, each scored on 4,000 test images. The 95 percent interval, [-1.15, +1.58], sits inside the sealed tie margin of [-2.0, +2.0].</dd>
+            </div>
+            <div>
+              <dt>Control: the paper's std hinge, same seeds and data</dt>
+              <dd>Probe Top-1 <span class="figure">0.4705</span> to <span class="figure">0.4795</span> of 4,000 images; the variance hinge scored <span class="figure">0.4630</span> to <span class="figure">0.4920</span>.</dd>
+            </div>
+          </dl>
+          <p class="setup-note">At this scale no embedding dimension came near collapse under either form, so the regime the paper's gradient argument covers was not reached. The tie holds for this setup; it does not test the paper's claim at ImageNet scale.</p>
+          <p><a class="action" href="#bench">Open the seed bench</a></p>
+        </div>
+        <figure class="saved" aria-labelledby="saved-title">
+          <h2 id="saved-title">Saved reading: seed 0 (25/25/1, 4,000 test images)</h2>
+          <dl class="pair-list">
+            <div><dt>Std hinge, probe Top-1</dt><dd class="figure">0.474</dd></div>
+            <div><dt>Variance hinge, probe Top-1</dt><dd class="figure">0.492</dd></div>
+            <div><dt>Difference, variance minus std</dt><dd class="figure accent">+1.80 points</dd></div>
+            <div><dt>Clean rerun</dt><dd>Matched exactly, all 4,000 per-image results identical</dd></div>
+          </dl>
+          <figcaption>Seed 0 has the largest gap of the five seeds; the other four sit between -0.85 and +0.70 points.</figcaption>
+        </figure>
+      </section>
+
+      <section class="halves" aria-label="The paper and our study">
+        <article class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: VICReg on ImageNet</h2>
+          <p>VICReg trains an image encoder without labels. Two augmented views of each image go through the same network, and the loss has three terms on the batch of embeddings:</p>
+          <ul>
+            <li><strong>Invariance</strong> pulls the two views of an image together.</li>
+            <li><strong>Variance</strong> is a hinge that penalises any embedding dimension whose standard deviation across the batch falls below a target of 1, so the network cannot map every image to the same point.</li>
+            <li><strong>Covariance</strong> pushes different dimensions to carry different information.</li>
+          </ul>
+          <p>Table 7 of the paper ablates the terms with a ResNet-50 on ImageNet: invariance alone collapses, invariance plus variance trains, and all three at 25/25/1 do best. The paper argues the hinge must act on the std, because the gradient of a variance hinge shrinks toward zero as a dimension collapses.</p>
+        </article>
+        <article class="half" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our study: two hinge forms on a 4-layer CNN</h2>
+          <p><strong>Reproduction, one seed, a development slice of 2,000 images.</strong> The Table 7 collapse contrast held: invariance alone reached <span class="figure">0.394</span>, under the random-init probe at <span class="figure">0.4125</span>, while invariance plus variance reached <span class="figure">0.478</span> and 25/25/1 reached <span class="figure">0.483</span>. The covariance gain was too small to resolve on this slice.</p>
+          <p><strong>Extension, 5 paired seeds, 4,000 test images each.</strong> We swapped the std hinge for a variance hinge and kept everything else fixed. The protocol was sealed before any run. The mean change was <span class="figure">+0.21</span> points, a tie by the sealed rule.</p>
+          <p><strong>Mechanism check.</strong> The hypothesis expected more dimensions with std below <span class="figure">0.1</span> under the variance hinge. That held in 0 of 5 seeds; the fraction was <span class="figure">0.0</span> in both arms in every seed. Embedding mean std was <span class="figure">0.71</span> to <span class="figure">0.75</span> under the variance hinge against <span class="figure">0.61</span> to <span class="figure">0.63</span> under the std hinge.</p>
+        </article>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Seed bench: variance hinge minus std hinge, 5 paired seeds, 4,000 test images each</h2>
+        <p class="bench-intro">Pick a seed to read its paired difference and the run files behind it, compare it with a second seed, and export the reading. The checker in the site's tools folder accepts the exported file.</p>
+        <div class="bench-grid">
+          <div class="seed-col">
+            <h3 id="seeds-h">Seeds</h3>
+            <div id="seed-list" class="seed-list" role="group" aria-labelledby="seeds-h"></div>
+            <div class="playback">
+              <button id="play" type="button">Step through seeds</button>
+              <button id="pause" type="button" disabled>Pause</button>
+              <p id="playstate" class="muted" aria-live="polite">paused</p>
+              <p id="reduced-note" class="muted" hidden>Reduced motion is on, so the step-through is replaced by the seed list.</p>
+            </div>
+          </div>
+          <div class="chart-col">
+            <h3 id="chart-h">Paired difference per seed, points of probe Top-1</h3>
+            <div id="chart" class="chart"></div>
+            <p class="muted chart-note">Shaded band: sealed tie margin, -2.0 to +2.0. Bar: mean +0.21 with 95 percent interval [-1.15, +1.58]. Each dot is one seed.</p>
+          </div>
+          <div class="evidence-col">
+            <h3>Evidence sheet</h3>
+            <div id="evidence" class="evidence" aria-live="polite"></div>
+            <label for="compare">Compare with</label>
+            <select id="compare"></select>
+            <div id="compare-out" class="compare-out" aria-live="polite"></div>
+            <button id="export" type="button">Export this reading</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-label="Details">
+        <details>
+          <summary>Method in plain terms</summary>
+          <p>Each run pretrains a 4-layer CNN for 5 epochs on 5,000 CIFAR-10 training images with the VICReg loss at 25/25/1, then fits a linear probe on frozen features and scores it on 4,000 held-out test images. The only difference between the two arms of a seed is the variance hinge: max(0, 1 - std) in the control, max(0, 1 - variance) in the treatment. Both arms share the seed, data order and schedule, so the per-seed difference is a paired comparison.</p>
+        </details>
+        <details>
+          <summary>Limits next to the result</summary>
+          <p>The setup is a 4-layer CNN pretrained for 5 epochs on 5,000 images; it says nothing about ResNet-50 or ImageNet. The two arms classified 900 to 926 of 4,000 images differently per seed, so the tie is not two identical models. That count is on per-image correctness only, a lower bound on label disagreement. One coefficient setting was tested.</p>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <p>A separately written validator recomputed the primary result from the raw run files and passed. A clean rerun of seed 0 matched both arms exactly (Top-1 0.474 and 0.492, all 4,000 per-image results identical); seeds 1 to 4 were not rerun. Every number on this page comes from the study's claims file, and the evidence sheet lists the sha256 of each run file it rests on.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning, Bardes, Ponce and LeCun, <a href="https://arxiv.org/abs/2105.04906v3">arXiv 2105.04906, version 3</a>. Reference code: <a href="https://github.com/facebookresearch/vicreg">facebookresearch/vicreg</a>, MIT License; our loss is a fresh reimplementation. Data: <a href="https://www.cs.toronto.edu/~kriz/cifar.html">CIFAR-10</a>, no license stated on the dataset page. Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/vicreg-variance-hinge-study">Source and supplied research evidence</a></p></body>
+</html>

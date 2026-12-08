@@ -1,0 +1,555 @@
+{
+ "validator": "validate/validate_protocol.py",
+ "inputs": {
+  "results/protocol/std_hinge_seed0.json": "02eeda530dffeaba287a57062c7afffabd1826fb1681d51f6de923afc4d3f82c",
+  "results/protocol/std_hinge_seed0.receipt.json.gz": "959478bebdb0df6ec8c219a72031dc5acf7fcfee84683ffef28f15f5d7317048",
+  "results/protocol/var_hinge_seed0.json": "7a82504b2e41194811511d20fc636a3377f8155700ff7d7b640d69949830df4e",
+  "results/protocol/var_hinge_seed0.receipt.json.gz": "c82b032f0ffd690ef1ed79a4aa54755c61a6dbd14b9feaac108490714912b677",
+  "results/protocol/std_hinge_seed1.json": "c36d66ac19acd8980933dc32f4be4e550fe79a690ccdd7e5fb8e08216a40fa30",
+  "results/protocol/std_hinge_seed1.receipt.json.gz": "ab79617d664e5bcb82596f021a18c92f50d0dfecc18012c3d3784a0446b96db5",
+  "results/protocol/var_hinge_seed1.json": "e0b98f23c17375653763407e5f7d6eb3126323e10e3cbfc224020a1d06d18ce9",
+  "results/protocol/var_hinge_seed1.receipt.json.gz": "cc1d0f77a7ba918feeb2e20e00aed12d4b6b61233b2d737a33c713dcbb007f86",
+  "results/protocol/std_hinge_seed2.json": "5bc785fd57eef8b8fd60a37993a178e3a38600891abcdeac901710e5853c70a4",
+  "results/protocol/std_hinge_seed2.receipt.json.gz": "c646908e4f09f1d15fb961cff0a3547a862f796103c84fabf70ffbf63a25cd44",
+  "results/protocol/var_hinge_seed2.json": "ee1a17f2276531444c0535073fa3e4fb21dc172f1a45e2a9f1d7f8518c7a77a6",
+  "results/protocol/var_hinge_seed2.receipt.json.gz": "3983c02fdf63cfa649ad47bd00e59667c1957640c76217b4842ebac01ededa85",
+  "results/protocol/std_hinge_seed3.json": "91972c2d13b662d97e30bffc07728a6b92058340c70da5840e5109e4001c74a5",
+  "results/protocol/std_hinge_seed3.receipt.json.gz": "2ae18f55463a9032a840f108ccac1a2a2cb5a80496b7f081ca871d34132a4be3",
+  "results/protocol/var_hinge_seed3.json": "366470f62e474f26be6d0cf003f0b028b561567fdd3222f47f446f3a8c0ffd54",
+  "results/protocol/var_hinge_seed3.receipt.json.gz": "1c32c424822745e5643770943fd86ecf72f0e273a7ec1d13561496a9d96700dc",
+  "results/protocol/std_hinge_seed4.json": "6163fee6ee76f590de9c6ce9a3bfcfb43572fd10a40a60956b96240916641543",
+  "results/protocol/std_hinge_seed4.receipt.json.gz": "c7fc5305f05c79119a760254acf827229beb9d2792544e04a1aeab68bfa10f66",
+  "results/protocol/var_hinge_seed4.json": "ceed8282a7a99f83370e021b7d4f0a0b55a9c9cc4d1e729cfcaa670a2a80e209",
+  "results/protocol/var_hinge_seed4.receipt.json.gz": "a34e02439191b770778a325554c543dbddc27be85434c3f5826291cda7eaf384",
+  "results/protocol-analysis.json": "771c2ba12440fc098ef3dd343e2a3d6e59177f8ace46caaf9b1c932a6821a2d5"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "std_hinge_seed0: args match protocol",
+   "ok": true,
+   "detail": "seed 0, form std, eval 6000:10000"
+  },
+  {
+   "name": "std_hinge_seed0: scored set has 4000 images",
+   "ok": true,
+   "detail": "4000"
+  },
+  {
+   "name": "std_hinge_seed0: probe_top1 equals mean of eval_correct",
+   "ok": true,
+   "detail": "recomputed 0.474000, stored 0.474000"
+  },
+  {
+   "name": "std_hinge_seed0: receipt stdout matches stored metrics",
+   "ok": true,
+   "detail": "probe_top1, emb_stats, rep_stats"
+  },
+  {
+   "name": "std_hinge_seed0: receipt exit 0 and sealed source hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "std_hinge_seed0: receipt command names this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var_hinge_seed0: args match protocol",
+   "ok": true,
+   "detail": "seed 0, form var, eval 6000:10000"
+  },
+  {
+   "name": "var_hinge_seed0: scored set has 4000 images",
+   "ok": true,
+   "detail": "4000"
+  },
+  {
+   "name": "var_hinge_seed0: probe_top1 equals mean of eval_correct",
+   "ok": true,
+   "detail": "recomputed 0.492000, stored 0.492000"
+  },
+  {
+   "name": "var_hinge_seed0: receipt stdout matches stored metrics",
+   "ok": true,
+   "detail": "probe_top1, emb_stats, rep_stats"
+  },
+  {
+   "name": "var_hinge_seed0: receipt exit 0 and sealed source hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var_hinge_seed0: receipt command names this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "std_hinge_seed1: args match protocol",
+   "ok": true,
+   "detail": "seed 1, form std, eval 6000:10000"
+  },
+  {
+   "name": "std_hinge_seed1: scored set has 4000 images",
+   "ok": true,
+   "detail": "4000"
+  },
+  {
+   "name": "std_hinge_seed1: probe_top1 equals mean of eval_correct",
+   "ok": true,
+   "detail": "recomputed 0.470500, stored 0.470500"
+  },
+  {
+   "name": "std_hinge_seed1: receipt stdout matches stored metrics",
+   "ok": true,
+   "detail": "probe_top1, emb_stats, rep_stats"
+  },
+  {
+   "name": "std_hinge_seed1: receipt exit 0 and sealed source hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "std_hinge_seed1: receipt command names this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var_hinge_seed1: args match protocol",
+   "ok": true,
+   "detail": "seed 1, form var, eval 6000:10000"
+  },
+  {
+   "name": "var_hinge_seed1: scored set has 4000 images",
+   "ok": true,
+   "detail": "4000"
+  },
+  {
+   "name": "var_hinge_seed1: probe_top1 equals mean of eval_correct",
+   "ok": true,
+   "detail": "recomputed 0.463000, stored 0.463000"
+  },
+  {
+   "name": "var_hinge_seed1: receipt stdout matches stored metrics",
+   "ok": true,
+   "detail": "probe_top1, emb_stats, rep_stats"
+  },
+  {
+   "name": "var_hinge_seed1: receipt exit 0 and sealed source hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var_hinge_seed1: receipt command names this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "std_hinge_seed2: args match protocol",
+   "ok": true,
+   "detail": "seed 2, form std, eval 6000:10000"
+  },
+  {
+   "name": "std_hinge_seed2: scored set has 4000 images",
+   "ok": true,
+   "detail": "4000"
+  },
+  {
+   "name": "std_hinge_seed2: probe_top1 equals mean of eval_correct",
+   "ok": true,
+   "detail": "recomputed 0.479500, stored 0.479500"
+  },
+  {
+   "name": "std_hinge_seed2: receipt stdout matches stored metrics",
+   "ok": true,
+   "detail": "probe_top1, emb_stats, rep_stats"
+  },
+  {
+   "name": "std_hinge_seed2: receipt exit 0 and sealed source hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "std_hinge_seed2: receipt command names this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var_hinge_seed2: args match protocol",
+   "ok": true,
+   "detail": "seed 2, form var, eval 6000:10000"
+  },
+  {
+   "name": "var_hinge_seed2: scored set has 4000 images",
+   "ok": true,
+   "detail": "4000"
+  },
+  {
+   "name": "var_hinge_seed2: probe_top1 equals mean of eval_correct",
+   "ok": true,
+   "detail": "recomputed 0.486500, stored 0.486500"
+  },
+  {
+   "name": "var_hinge_seed2: receipt stdout matches stored metrics",
+   "ok": true,
+   "detail": "probe_top1, emb_stats, rep_stats"
+  },
+  {
+   "name": "var_hinge_seed2: receipt exit 0 and sealed source hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var_hinge_seed2: receipt command names this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "std_hinge_seed3: args match protocol",
+   "ok": true,
+   "detail": "seed 3, form std, eval 6000:10000"
+  },
+  {
+   "name": "std_hinge_seed3: scored set has 4000 images",
+   "ok": true,
+   "detail": "4000"
+  },
+  {
+   "name": "std_hinge_seed3: probe_top1 equals mean of eval_correct",
+   "ok": true,
+   "detail": "recomputed 0.478500, stored 0.478500"
+  },
+  {
+   "name": "std_hinge_seed3: receipt stdout matches stored metrics",
+   "ok": true,
+   "detail": "probe_top1, emb_stats, rep_stats"
+  },
+  {
+   "name": "std_hinge_seed3: receipt exit 0 and sealed source hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "std_hinge_seed3: receipt command names this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var_hinge_seed3: args match protocol",
+   "ok": true,
+   "detail": "seed 3, form var, eval 6000:10000"
+  },
+  {
+   "name": "var_hinge_seed3: scored set has 4000 images",
+   "ok": true,
+   "detail": "4000"
+  },
+  {
+   "name": "var_hinge_seed3: probe_top1 equals mean of eval_correct",
+   "ok": true,
+   "detail": "recomputed 0.470000, stored 0.470000"
+  },
+  {
+   "name": "var_hinge_seed3: receipt stdout matches stored metrics",
+   "ok": true,
+   "detail": "probe_top1, emb_stats, rep_stats"
+  },
+  {
+   "name": "var_hinge_seed3: receipt exit 0 and sealed source hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var_hinge_seed3: receipt command names this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "std_hinge_seed4: args match protocol",
+   "ok": true,
+   "detail": "seed 4, form std, eval 6000:10000"
+  },
+  {
+   "name": "std_hinge_seed4: scored set has 4000 images",
+   "ok": true,
+   "detail": "4000"
+  },
+  {
+   "name": "std_hinge_seed4: probe_top1 equals mean of eval_correct",
+   "ok": true,
+   "detail": "recomputed 0.477750, stored 0.477750"
+  },
+  {
+   "name": "std_hinge_seed4: receipt stdout matches stored metrics",
+   "ok": true,
+   "detail": "probe_top1, emb_stats, rep_stats"
+  },
+  {
+   "name": "std_hinge_seed4: receipt exit 0 and sealed source hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "std_hinge_seed4: receipt command names this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var_hinge_seed4: args match protocol",
+   "ok": true,
+   "detail": "seed 4, form var, eval 6000:10000"
+  },
+  {
+   "name": "var_hinge_seed4: scored set has 4000 images",
+   "ok": true,
+   "detail": "4000"
+  },
+  {
+   "name": "var_hinge_seed4: probe_top1 equals mean of eval_correct",
+   "ok": true,
+   "detail": "recomputed 0.479500, stored 0.479500"
+  },
+  {
+   "name": "var_hinge_seed4: receipt stdout matches stored metrics",
+   "ok": true,
+   "detail": "probe_top1, emb_stats, rep_stats"
+  },
+  {
+   "name": "var_hinge_seed4: receipt exit 0 and sealed source hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var_hinge_seed4: receipt command names this run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 0: reported Top-1 and difference",
+   "ok": true,
+   "detail": "diff +1.8000 points"
+  },
+  {
+   "name": "seed 0: reported discordant count",
+   "ok": true,
+   "detail": "900 of 4000"
+  },
+  {
+   "name": "seed 0: reported collapse flags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 0: n_scored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 1: reported Top-1 and difference",
+   "ok": true,
+   "detail": "diff -0.7500 points"
+  },
+  {
+   "name": "seed 1: reported discordant count",
+   "ok": true,
+   "detail": "926 of 4000"
+  },
+  {
+   "name": "seed 1: reported collapse flags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 1: n_scored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 2: reported Top-1 and difference",
+   "ok": true,
+   "detail": "diff +0.7000 points"
+  },
+  {
+   "name": "seed 2: reported discordant count",
+   "ok": true,
+   "detail": "910 of 4000"
+  },
+  {
+   "name": "seed 2: reported collapse flags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 2: n_scored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 3: reported Top-1 and difference",
+   "ok": true,
+   "detail": "diff -0.8500 points"
+  },
+  {
+   "name": "seed 3: reported discordant count",
+   "ok": true,
+   "detail": "908 of 4000"
+  },
+  {
+   "name": "seed 3: reported collapse flags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 3: n_scored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 4: reported Top-1 and difference",
+   "ok": true,
+   "detail": "diff +0.1750 points"
+  },
+  {
+   "name": "seed 4: reported discordant count",
+   "ok": true,
+   "detail": "915 of 4000"
+  },
+  {
+   "name": "seed 4: reported collapse flags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 4: n_scored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary: mean, SD, interval",
+   "ok": true,
+   "detail": "mean +0.2150, SD 1.0971, 95 percent CI [-1.1472, +1.5772] (reported t 2.776, exact 2.7764)"
+  },
+  {
+   "name": "primary: outcome by sealed rule",
+   "ok": true,
+   "detail": "tie"
+  },
+  {
+   "name": "mechanism: seeds with higher fraction under variance hinge",
+   "ok": true,
+   "detail": "0 of 5"
+  },
+  {
+   "name": "pairing: both arms of a seed are distinct runs",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder half of one run's per-image results",
+   "rejected": true,
+   "failed_checks": [
+    "seed 2: reported discordant count"
+   ]
+  },
+  {
+   "name": "change one stored score by 1 point",
+   "rejected": true,
+   "failed_checks": [
+    "std_hinge_seed1: probe_top1 equals mean of eval_correct",
+    "std_hinge_seed1: receipt stdout matches stored metrics"
+   ]
+  },
+  {
+   "name": "replace one scored image's result (membership change)",
+   "rejected": true,
+   "failed_checks": [
+    "std_hinge_seed3: probe_top1 equals mean of eval_correct",
+    "seed 3: reported Top-1 and difference",
+    "seed 3: reported discordant count",
+    "primary: mean, SD, interval"
+   ]
+  },
+  {
+   "name": "swap two seeds' run files (membership change)",
+   "rejected": true,
+   "failed_checks": [
+    "var_hinge_seed0: args match protocol",
+    "var_hinge_seed0: receipt stdout matches stored metrics",
+    "var_hinge_seed4: args match protocol",
+    "var_hinge_seed4: receipt stdout matches stored metrics"
+   ]
+  },
+  {
+   "name": "flip one image from wrong to correct (label flip)",
+   "rejected": true,
+   "failed_checks": [
+    "var_hinge_seed4: probe_top1 equals mean of eval_correct",
+    "seed 4: reported Top-1 and difference",
+    "seed 4: reported discordant count",
+    "primary: mean, SD, interval"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.21500000000000075,
+  "sd_points": 1.0970984459017339,
+  "ci95_points": [
+   -1.1472276402112507,
+   1.5772276402112522
+  ],
+  "half_width_points": 1.3622276402112514,
+  "outcome": "tie",
+  "mechanism_seeds": 0,
+  "per_seed": [
+   {
+    "seed": 0,
+    "std_top1": 0.474,
+    "var_top1": 0.492,
+    "diff_points": 1.8000000000000016,
+    "discordant": 900,
+    "std_collapsed": false,
+    "var_collapsed": false
+   },
+   {
+    "seed": 1,
+    "std_top1": 0.4705,
+    "var_top1": 0.463,
+    "diff_points": -0.7499999999999951,
+    "discordant": 926,
+    "std_collapsed": false,
+    "var_collapsed": false
+   },
+   {
+    "seed": 2,
+    "std_top1": 0.4795,
+    "var_top1": 0.4865,
+    "diff_points": 0.7000000000000006,
+    "discordant": 910,
+    "std_collapsed": false,
+    "var_collapsed": false
+   },
+   {
+    "seed": 3,
+    "std_top1": 0.4785,
+    "var_top1": 0.47,
+    "diff_points": -0.8500000000000008,
+    "discordant": 908,
+    "std_collapsed": false,
+    "var_collapsed": false
+   },
+   {
+    "seed": 4,
+    "std_top1": 0.47775,
+    "var_top1": 0.4795,
+    "diff_points": 0.17499999999999738,
+    "discordant": 915,
+    "std_collapsed": false,
+    "var_collapsed": false
+   }
+  ]
+ },
+ "metric_definition": "Top-1 = correct scored images / 4,000 (eval_correct per image); difference in points = 100 x (var - std)"
+}

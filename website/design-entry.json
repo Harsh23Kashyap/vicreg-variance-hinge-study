@@ -1,0 +1,9 @@
+{
+ "slug": "vicreg-variance-hinge-study",
+ "institution": "New York University",
+ "area": "self-supervised learning: std hinge against variance hinge in the VICReg variance term",
+ "accent": "#995500",
+ "type_pairing": "Bodoni 72 headings / Seravek text and controls / Menlo figures and seed labels (system stacks)",
+ "archetype": "gauge-sheet split: question, the paper's Table 7 result and our tie with its std-hinge control beside one saved seed's paired reading, then the paper half beside our half under setting-named headings, then a seed bench with seed list, evidence sheet, compare picker, step-through and export around one paired-difference dot chart against the 2.0 tie margin, then closed disclosures",
+ "signature": "paired-difference dot chart: five per-seed differences with the mean and 95 percent interval drawn against a shaded -2.0 to +2.0 tie band, selected seed in brass"
+}

@@ -1,0 +1,90 @@
+{
+ "paper": {
+  "title": "VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning",
+  "version": "arXiv v3",
+  "url": "https://arxiv.org/abs/2105.04906v3",
+  "pdf_sha256": "c227c290d5eb2ba459fd502de3b4e1da36a0ea4c88989b7d8153e211751e9e77"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 VICReg: intuition (Figure 1)",
+  "4 VICReg: detailed description (4.1 Method, 4.2 Implementation details)",
+  "5 Results (Table 1)",
+  "6 Analysis (Table 4, Table 5)",
+  "7 Conclusion",
+  "Appendix: Additional implementation details (data augmentation, ImageNet evaluation, Analysis setup)",
+  "Appendix: Loss function coefficients (Table 7, Table 8)"
+ ],
+ "pages_total": 23,
+ "pages_read": 11,
+ "pages_skimmed": 12,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  8,
+  9,
+  16,
+  18,
+  19
+ ],
+ "pages_skimmed_list": [
+  7,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  17,
+  20,
+  21,
+  22,
+  23
+ ],
+ "figures_total": 5,
+ "figures_inspected": [
+  "Figure 1 (caption and LaTeX source)",
+  "Table 1",
+  "Table 4",
+  "Table 5",
+  "Table 7",
+  "Table 8"
+ ],
+ "code": {
+  "repo": "https://github.com/facebookresearch/vicreg",
+  "commit": "4e12602fd495af83efd1631fbe82523e6db092e0",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "main_vicreg.py",
+    "lines": 338
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "resnet.py",
+   "reason": "ResNet-50 backbone not used; a small CNN replaces it"
+  },
+  {
+   "path": "evaluate.py",
+   "reason": "ImageNet linear evaluation not reproduced; a simpler linear probe is planned"
+  },
+  {
+   "path": "hubconf.py",
+   "reason": "pretrained weight loading not needed"
+  }
+ ],
+ "open_questions": [
+  "Table 7 reports 'collapse' without a numeric threshold; the package must define collapse (for example mean per-dimension std of embeddings below 0.01, or probe accuracy near 10 percent) before running.",
+  "Code averages the two branch variance terms (each divided by 2) while Eq. 6 sums v(Z)+v(Z'); the effective mu differs by a factor of 2.",
+  "Which coefficient row to use at small scale: the paper reports 25/25/1 best on ImageNet and says the same values worked on MNIST and CIFAR-10 without numbers.",
+  "Tables were read from the LaTeX source; PDF images of Tables 4 and 7 were not viewed separately."
+ ]
+}

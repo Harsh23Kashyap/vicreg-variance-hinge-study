@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/vicreg-hinge-reading-seed0.json"
+exit 0
+ACCEPT seed 0 reading +1.80 points, data 44215a67400e
+

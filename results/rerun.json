@@ -1,0 +1,70 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv (environment/uv.lock, torch 2.12.0 CPU), no new build; python -B, PYTHONDONTWRITEBYTECODE=1, fresh empty TORCH_HOME and XDG_CACHE_HOME",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- python3 -B ./scripts/rerun_clean.py",
+  "python3 -B validate/compare_rerun.py"
+ ],
+ "compared": [
+  "std_hinge_seed0.probe_top1",
+  "std_hinge_seed0.emb_stats.frac_dims_std_below_0.1",
+  "var_hinge_seed0.probe_top1",
+  "var_hinge_seed0.emb_stats.frac_dims_std_below_0.1"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "train_log",
+  "args.out"
+ ],
+ "tolerances": {
+  "probe_top1": "1.0 point (0.01)",
+  "emb_stats.frac_dims_std_below_0.1": "0.02"
+ },
+ "runs_compared": 2,
+ "runs_planned": 10,
+ "runs_not_rerun": [
+  "std_hinge_seed1",
+  "var_hinge_seed1",
+  "std_hinge_seed2",
+  "var_hinge_seed2",
+  "std_hinge_seed3",
+  "var_hinge_seed3",
+  "std_hinge_seed4",
+  "var_hinge_seed4"
+ ],
+ "matched": true,
+ "differences": [],
+ "per_run": [
+  {
+   "run": "std_hinge_seed0",
+   "probe_top1": {
+    "original": 0.4740000069141388,
+    "rerun": 0.4740000069141388,
+    "abs_diff": 0.0
+   },
+   "emb_stats.frac_dims_std_below_0.1": {
+    "original": 0.0,
+    "rerun": 0.0,
+    "abs_diff": 0.0
+   },
+   "per_image_correct_identical": true,
+   "per_image_changed": 0
+  },
+  {
+   "run": "var_hinge_seed0",
+   "probe_top1": {
+    "original": 0.492000013589859,
+    "rerun": 0.492000013589859,
+    "abs_diff": 0.0
+   },
+   "emb_stats.frac_dims_std_below_0.1": {
+    "original": 0.0,
+    "rerun": 0.0,
+    "abs_diff": 0.0
+   },
+   "per_image_correct_identical": true,
+   "per_image_changed": 0
+  }
+ ],
+ "scope_note": "2 of 10 runs rerun; matched refers to those runs only"
+}

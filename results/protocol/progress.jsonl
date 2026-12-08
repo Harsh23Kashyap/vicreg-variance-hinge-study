@@ -1,0 +1,10 @@
+{"name": "std_hinge_seed0", "returncode": 0, "seconds": 113.84, "timed_out": false}
+{"name": "var_hinge_seed0", "returncode": 0, "seconds": 105.846, "timed_out": false}
+{"name": "std_hinge_seed1", "returncode": 0, "seconds": 117.414, "timed_out": false}
+{"name": "var_hinge_seed1", "returncode": 0, "seconds": 130.235, "timed_out": false}
+{"name": "std_hinge_seed2", "returncode": 0, "seconds": 150.756, "timed_out": false}
+{"name": "var_hinge_seed2", "returncode": 0, "seconds": 125.931, "timed_out": false}
+{"name": "std_hinge_seed3", "returncode": 0, "seconds": 142.471, "timed_out": false}
+{"name": "var_hinge_seed3", "returncode": 0, "seconds": 138.968, "timed_out": false}
+{"name": "std_hinge_seed4", "returncode": 0, "seconds": 125.068, "timed_out": false}
+{"name": "var_hinge_seed4", "returncode": 0, "seconds": 154.626, "timed_out": false}

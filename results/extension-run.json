@@ -1,0 +1,23 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_protocol.py",
+ "started": "2026-12-05T18:34:01+0530",
+ "finished": "2026-12-05T19:40:06+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/protocol/progress.jsonl",
+  "results/protocol/std_hinge_seed0.json",
+  "results/protocol/std_hinge_seed1.json",
+  "results/protocol/std_hinge_seed2.json",
+  "results/protocol/std_hinge_seed3.json",
+  "results/protocol/std_hinge_seed4.json",
+  "results/protocol/var_hinge_seed0.json",
+  "results/protocol/var_hinge_seed1.json",
+  "results/protocol/var_hinge_seed2.json",
+  "results/protocol/var_hinge_seed3.json",
+  "results/protocol/var_hinge_seed4.json",
+  "results/protocol-analysis.json"
+ ],
+ "receipts": 10,
+ "note": "started is lock-queue entry; the first run began about 19:19 after waiting behind other heavy jobs. Analysis by scripts/analyze_protocol.py."
+}

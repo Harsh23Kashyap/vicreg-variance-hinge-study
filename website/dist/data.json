@@ -1,0 +1,228 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Replacing the std hinge with a variance hinge changed linear-probe Top-1 by a mean of +0.21 points over 5 paired seeds, each scored on 4,000 CIFAR-10 test images.",
+   "display_values": [
+    "+0.21",
+    "5",
+    "4,000"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The 95 percent interval is [-1.15, +1.58] points, inside the pre-stated margin of [-2.0, +2.0], so by the sealed rule the outcome is a tie.",
+   "display_values": [
+    "95",
+    "-1.15",
+    "+1.58",
+    "-2.0",
+    "+2.0"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Per-seed differences were +1.80, -0.75, +0.70, -0.85 and +0.17 points.",
+   "display_values": [
+    "+1.80",
+    "-0.75",
+    "+0.70",
+    "-0.85",
+    "+0.17"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The control, the paper's own std hinge with the same seed, data and schedule, scored 0.4705 to 0.4795 of 4,000 images; the variance hinge scored 0.4630 to 0.4920.",
+   "display_values": [
+    "0.4705",
+    "0.4795",
+    "4,000",
+    "0.4630",
+    "0.4920"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The stated mechanism did not appear: more dimensions with std below 0.1 under the variance hinge held in 0 of 5 seeds, and the fraction was 0.0 in both arms in every seed.",
+   "display_values": [
+    "0.1",
+    "0",
+    "5",
+    "0.0"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Embedding mean std was 0.71 to 0.75 under the variance hinge against 0.61 to 0.63 under the std hinge.",
+   "display_values": [
+    "0.71",
+    "0.75",
+    "0.61",
+    "0.63"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The two arms classified 900 to 926 of 4,000 images differently per seed, a lower bound on label disagreement.",
+   "display_values": [
+    "900",
+    "926",
+    "4,000"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun of seed 0 matched both arms exactly (Top-1 0.474 and 0.492, all 4,000 per-image results identical); seeds 1 to 4 were not rerun.",
+   "display_values": [
+    "0",
+    "0.474",
+    "0.492",
+    "4,000",
+    "1",
+    "4"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On a one-seed development slice of 2,000 images, the Table 7 collapse contrast reproduced: Inv only 0.394, under the random-init 0.4125, against 0.478 for Inv + Var and 0.483 for 25/25/1.",
+   "display_values": [
+    "2,000",
+    "7",
+    "0.394",
+    "0.4125",
+    "0.478",
+    "0.483",
+    "25/25/1"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The setup is a 4-layer CNN pretrained for 5 epochs on 5,000 images; it says nothing about ResNet-50 or ImageNet.",
+   "display_values": [
+    "4",
+    "5",
+    "5,000",
+    "50"
+   ]
+  }
+ ],
+ "primary": {
+  "mean_diff_points": 0.21499991416931152,
+  "ci95_points": [
+   -1.1470097407654383,
+   1.5770095691040613
+  ],
+  "margin_points": [
+   -2.0,
+   2.0
+  ],
+  "outcome": "tie"
+ },
+ "validation_passed": true,
+ "seeds": [
+  {
+   "seed": 0,
+   "diff_points": 1.8000006675720215,
+   "diff_display": "+1.80",
+   "std_collapsed": false,
+   "var_collapsed": false,
+   "std_frac_below": 0.0,
+   "var_frac_below": 0.0,
+   "rerun_matched": true,
+   "evidence": [
+    {
+     "file": "results/protocol/std_hinge_seed0.json",
+     "sha256": "02eeda530dffeaba287a57062c7afffabd1826fb1681d51f6de923afc4d3f82c"
+    },
+    {
+     "file": "results/protocol/var_hinge_seed0.json",
+     "sha256": "7a82504b2e41194811511d20fc636a3377f8155700ff7d7b640d69949830df4e"
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "diff_points": -0.7499992847442627,
+   "diff_display": "-0.75",
+   "std_collapsed": false,
+   "var_collapsed": false,
+   "std_frac_below": 0.0,
+   "var_frac_below": 0.0,
+   "rerun_matched": false,
+   "evidence": [
+    {
+     "file": "results/protocol/std_hinge_seed1.json",
+     "sha256": "c36d66ac19acd8980933dc32f4be4e550fe79a690ccdd7e5fb8e08216a40fa30"
+    },
+    {
+     "file": "results/protocol/var_hinge_seed1.json",
+     "sha256": "e0b98f23c17375653763407e5f7d6eb3126323e10e3cbfc224020a1d06d18ce9"
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "diff_points": 0.6999999284744263,
+   "diff_display": "+0.70",
+   "std_collapsed": false,
+   "var_collapsed": false,
+   "std_frac_below": 0.0,
+   "var_frac_below": 0.0,
+   "rerun_matched": false,
+   "evidence": [
+    {
+     "file": "results/protocol/std_hinge_seed2.json",
+     "sha256": "5bc785fd57eef8b8fd60a37993a178e3a38600891abcdeac901710e5853c70a4"
+    },
+    {
+     "file": "results/protocol/var_hinge_seed2.json",
+     "sha256": "ee1a17f2276531444c0535073fa3e4fb21dc172f1a45e2a9f1d7f8518c7a77a6"
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "diff_points": -0.8500009775161743,
+   "diff_display": "-0.85",
+   "std_collapsed": false,
+   "var_collapsed": false,
+   "std_frac_below": 0.0,
+   "var_frac_below": 0.0,
+   "rerun_matched": false,
+   "evidence": [
+    {
+     "file": "results/protocol/std_hinge_seed3.json",
+     "sha256": "91972c2d13b662d97e30bffc07728a6b92058340c70da5840e5109e4001c74a5"
+    },
+    {
+     "file": "results/protocol/var_hinge_seed3.json",
+     "sha256": "366470f62e474f26be6d0cf003f0b028b561567fdd3222f47f446f3a8c0ffd54"
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "diff_points": 0.17499923706054688,
+   "diff_display": "+0.17",
+   "std_collapsed": false,
+   "var_collapsed": false,
+   "std_frac_below": 0.0,
+   "var_frac_below": 0.0,
+   "rerun_matched": false,
+   "evidence": [
+    {
+     "file": "results/protocol/std_hinge_seed4.json",
+     "sha256": "6163fee6ee76f590de9c6ce9a3bfcfb43572fd10a40a60956b96240916641543"
+    },
+    {
+     "file": "results/protocol/var_hinge_seed4.json",
+     "sha256": "ceed8282a7a99f83370e021b7d4f0a0b55a9c9cc4d1e729cfcaa670a2a80e209"
+    }
+   ]
+  }
+ ],
+ "data_sha256": "44215a67400e8d42b68329eda5ec9b5207ef58bd08016fbba78617be36e43bb1"
+}
