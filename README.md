@@ -1,5 +1,7 @@
 # VICReg variance term at small scale: std hinge versus variance hinge
 
+[Open the interactive study](https://harsh23kashyap.github.io/vicreg-variance-hinge-study/)
+
 A small study of one design choice in VICReg (Bardes, Ponce and LeCun, ICLR 2022, arXiv 2105.04906v3). VICReg keeps each embedding dimension spread out with a hinge on its standard deviation. The paper calls that std form crucial. This project checks, in a small CPU setting, whether it beats a hinge on the raw variance.
 
 ## Question
