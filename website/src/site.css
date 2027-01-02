@@ -103,3 +103,5 @@ footer p { margin: 0 0 4px; }
 .evidence-col { grid-column: 1 / -1; }
 p, li, dd { hyphens: manual; }
 .dot-chart text { font-size: 14px; }
+
+.dot-chart.compact-hinge { max-width: 30rem; }

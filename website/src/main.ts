@@ -43,11 +43,15 @@ function svgEl(tag: string, attrs: Record<string, string | number>): SVGElement 
   return node;
 }
 
+const compactHingeChart = matchMedia("(max-width: 760px)");
+
 function drawChart(host: HTMLElement, seeds: Seed[], primary: Primary, selected: number, data: StudyData): void {
-  const W = 480, H = 60 + seeds.length * 36, left = 72, right = 24;
+  const compact = compactHingeChart.matches;
+  const W = compact ? 263 : 480;
+  const H = 60 + seeds.length * 36, left = compact ? 85 : 72, right = 24;
   const lo = -2.5, hi = 2.5;
   const x = (v: number) => left + ((v - lo) / (hi - lo)) * (W - left - right);
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-labelledby": "chart-title chart-desc", class: "dot-chart" });
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-labelledby": "chart-title chart-desc", class: compact ? "dot-chart compact-hinge" : "dot-chart" });
   const title = svgEl("title", { id: "chart-title" });
   title.textContent = "Paired difference per seed against the tie margin";
   const desc = svgEl("desc", { id: "chart-desc" });
@@ -77,6 +81,7 @@ function drawChart(host: HTMLElement, seeds: Seed[], primary: Primary, selected:
   ml.textContent = "Mean";
   svg.append(ml);
   host.replaceChildren(svg);
+  compactHingeChart.onchange = () => drawChart(host, seeds, primary, selected, data);
 }
 
 function evidenceSheet(s: Seed, data: StudyData): HTMLElement {
